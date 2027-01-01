@@ -1,14 +1,23 @@
-"use client";
+import { BuildStory } from "@/components/home/BuildStory";
+import { Features } from "@/components/home/Features";
+import { Footer } from "@/components/home/Footer";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Navbar } from "@/components/home/Navbar";
+import { TechStack } from "@/components/home/TechStack";
 
-import { AuthForm } from "@/components/auth/AuthForm";
-import { AppShell } from "@/components/layout/AppShell";
-import { LoadingScreen } from "@/components/ui/LoadingScreen";
-import { useWorkspaces } from "@/hooks/useWorkspaces";
-
-export default function Home() {
-  const { workspaces, signedOut, error, load, signOut } = useWorkspaces();
-
-  if (signedOut) return <AuthForm onDone={load} />;
-  if (!workspaces) return <LoadingScreen error={error} onRetry={load} />;
-  return <AppShell workspaces={workspaces} reload={load} onLogout={signOut} />;
+export default function HomePage() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Features />
+        <HowItWorks />
+        <TechStack />
+        <BuildStory />
+      </main>
+      <Footer />
+    </>
+  );
 }

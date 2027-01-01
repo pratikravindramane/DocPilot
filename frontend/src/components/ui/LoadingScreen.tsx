@@ -1,19 +1,21 @@
 import { Logo } from "./Logo";
+import { Spinner } from "./Spinner";
+import { ui } from "./styles";
 
 export function LoadingScreen({ error, onRetry }: { error: string; onRetry: () => void }) {
   return (
-    <div className="center">
-      <div className="card" role="status">
+    <div className="grid min-h-dvh place-items-center p-4">
+      <div className="grid w-full max-w-sm justify-items-center gap-4 rounded-3xl border border-line bg-surface p-8 text-center shadow-xl" role="status">
         <Logo />
         {error ? (
           <>
-            <p className="muted">{error}</p>
-            <button className="btn primary" onClick={onRetry}>Retry</button>
+            <p className={ui.muted}>{error}</p>
+            <button className={ui.primary} onClick={onRetry}>Retry</button>
           </>
         ) : (
           <>
-            <span className="spinner" />
-            <p className="muted">Loading… the free server can take a minute to wake.</p>
+            <Spinner />
+            <p className={ui.muted}>Loading… the free server can take a minute to wake.</p>
           </>
         )}
       </div>

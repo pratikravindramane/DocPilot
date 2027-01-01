@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { errorText } from "@/lib/errors";
+import { ui } from "./styles";
 
 type Props = {
   title: string;
@@ -36,21 +37,22 @@ export function Modal({ title, description, confirmLabel, danger, field, onConfi
   }
 
   return (
-    <dialog ref={ref} className="modal" onClose={onClose}>
-      <form onSubmit={submit}>
-        <h3>{title}</h3>
-        {description && <p className="muted">{description}</p>}
+    <dialog ref={ref} onClose={onClose}
+      className="m-auto w-[min(400px,calc(100%-32px))] rounded-2xl border border-line bg-surface p-6 text-ink shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+      <form onSubmit={submit} className="grid gap-3.5 wrap-anywhere">
+        <h3 className="font-semibold">{title}</h3>
+        {description && <p className={ui.muted}>{description}</p>}
         {field && (
-          <label className="field">
+          <label className={ui.field}>
             {field.label}
-            <input type={field.type ?? "text"} value={value} autoFocus required
+            <input className={ui.input} type={field.type ?? "text"} value={value} autoFocus required
               onChange={(e) => setValue(e.target.value)} />
           </label>
         )}
-        {error && <p className="error">{error}</p>}
-        <div className="modal-actions">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button className={`btn ${danger ? "danger" : "primary"}`} disabled={busy}>
+        {error && <p className={ui.error}>{error}</p>}
+        <div className="flex justify-end gap-2">
+          <button type="button" className={ui.btn} onClick={onClose}>Cancel</button>
+          <button className={danger ? ui.danger : ui.primary} disabled={busy}>
             {busy ? "Please wait…" : confirmLabel}
           </button>
         </div>

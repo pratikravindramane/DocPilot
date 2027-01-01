@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/components/ui/Logo";
+import { ui } from "@/components/ui/styles";
 import { api } from "@/lib/api";
 import { errorText } from "@/lib/errors";
 
@@ -24,36 +26,38 @@ export function AuthForm({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <div className="center">
-      <form className="card" onSubmit={submit}>
-        <Logo />
+    <div className="grid min-h-dvh place-items-center bg-[radial-gradient(600px_circle_at_15%_10%,rgb(124_108_255/0.22),transparent_60%),radial-gradient(600px_circle_at_90%_90%,rgb(176_108_255/0.18),transparent_60%)] p-4">
+      <form onSubmit={submit} className="grid w-full max-w-sm animate-rise gap-4 rounded-3xl border border-line bg-surface p-8 shadow-xl">
+        <Link href="/" aria-label="Back to home"><Logo /></Link>
         <div>
-          <h1>{signup ? "Create your account" : "Welcome back"}</h1>
-          <p className="muted">Ask questions, get answers cited from your PDFs.</p>
+          <h1 className="text-2xl font-bold tracking-tight">{signup ? "Create your account" : "Welcome back"}</h1>
+          <p className={ui.muted}>Ask questions, get answers cited from your PDFs.</p>
         </div>
-        <label className="field">
+        <label className={ui.field}>
           Email
-          <input name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+          <input className={ui.input} name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
         </label>
-        <label className="field">
+        <label className={ui.field}>
           Password
-          <input name="password" type="password" placeholder="8+ characters" minLength={8} required
+          <input className={ui.input} name="password" type="password" placeholder="8+ characters" minLength={8} required
             autoComplete={signup ? "new-password" : "current-password"} />
         </label>
         {signup && (
-          <label className="field">
+          <label className={ui.field}>
             Invite code
-            <input name="code" required />
+            <input className={ui.input} name="code" required />
           </label>
         )}
-        {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn primary" disabled={busy}>
+        {error && <p className={ui.error} role="alert">{error}</p>}
+        <button className={ui.primary} disabled={busy}>
           {busy ? "Please wait…" : signup ? "Create account" : "Log in"}
         </button>
-        <button type="button" className="link" onClick={() => { setSignup(!signup); setError(""); }}>
+        <button type="button" className="text-sm text-accent" onClick={() => { setSignup(!signup); setError(""); }}>
           {signup ? "I already have an account" : "New here? Sign up"}
         </button>
-        <p className="notice">Demo project. Do not upload confidential PDFs: free AI tiers may use the content.</p>
+        <p className="rounded-xl bg-soft px-3 py-2.5 text-xs text-dim">
+          Demo project. Do not upload confidential PDFs: free AI tiers may use the content.
+        </p>
       </form>
     </div>
   );

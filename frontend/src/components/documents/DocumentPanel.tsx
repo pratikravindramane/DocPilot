@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
+import { ui } from "@/components/ui/styles";
 import { useDocuments } from "@/hooks/useDocuments";
 import type { Doc } from "@/lib/api";
 import { DocumentItem } from "./DocumentItem";
@@ -10,12 +11,14 @@ export function DocumentPanel({ workspace }: { workspace: string }) {
   const [deleting, setDeleting] = useState<Doc | null>(null);
 
   return (
-    <section className="documents">
+    <section className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto *:shrink-0">
       <UploadZone uploading={uploading} onFile={upload} />
-      {error && <p className="error" role="alert">{error}</p>}
-      <h4>Documents <span className="count">{docs.length}</span></h4>
-      {docs.length === 0 && <p className="muted">No documents yet.</p>}
-      <ul>
+      {error && <p className={ui.error} role="alert">{error}</p>}
+      <h4 className="text-xs font-semibold uppercase tracking-widest text-dim">
+        Documents <span className="ml-1 rounded-full bg-soft px-2 py-0.5">{docs.length}</span>
+      </h4>
+      {docs.length === 0 && <p className={ui.muted}>No documents yet.</p>}
+      <ul className="grid grid-cols-1 gap-1.5">
         {docs.map((d) => <DocumentItem key={d.id} doc={d} onDelete={() => setDeleting(d)} />)}
       </ul>
       {deleting && (

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
+import { ui } from "@/components/ui/styles";
 import { api, type Workspace } from "@/lib/api";
 
 type Props = {
@@ -25,13 +26,13 @@ export function WorkspaceSwitcher({ workspaces, workspace, onSelect, reload }: P
   }
 
   return (
-    <section className="stack">
-      <select value={workspace} onChange={(e) => onSelect(e.target.value)} aria-label="Workspace">
+    <section className="grid gap-2">
+      <select className={ui.input} value={workspace} onChange={(e) => onSelect(e.target.value)} aria-label="Workspace">
         {workspaces.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
       </select>
-      <div className="row">
-        <button className="btn" onClick={() => setDialog("create")}><Icon name="plus" size={16} /> New</button>
-        <button className="btn" onClick={() => setDialog("invite")}><Icon name="users" size={16} /> Invite</button>
+      <div className="grid grid-cols-2 gap-2">
+        <button className={ui.btn} onClick={() => setDialog("create")}><Icon name="plus" size={16} /> New</button>
+        <button className={ui.btn} onClick={() => setDialog("invite")}><Icon name="users" size={16} /> Invite</button>
       </div>
       {dialog === "create" && (
         <Modal title="New workspace" confirmLabel="Create" field={{ label: "Workspace name" }}
